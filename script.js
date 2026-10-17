@@ -11,6 +11,136 @@ let rgbLight1, rgbLight2, rgbLight3, mainLight;
 // Projects Data Structure and Configuration
 const projectsData = [
     {
+        id: 'project-falcon',
+        name: 'Project Falcon 🦅',
+        description: 'AI-powered public safety intelligence platform with explainable RAG, geospatial crime hotspot detection, criminal network analysis, predictive analytics, anomaly detection and multilingual AI assistants. Live deployment available.',
+        icon: 'fas fa-shield-halved',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Project-Falcon',
+        technologies: ['Explainable RAG', 'Geospatial AI', 'Network Analysis', 'Predictive Analytics', 'Python'],
+        color: '#dc2626',
+        featured: true
+    },
+    {
+        id: 'neurosoc',
+        name: 'NeuroSOC 🧠',
+        description: 'Neuromorphic AI SOC analyst performing real-time threat detection with SNN, LNN and XGBoost ensembles, behavioral profiling, sandbox isolation and feedback retraining. CyreneAI Hackathon 1st Runner-Up.',
+        icon: 'fas fa-user-shield',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Project_NeuroSOC',
+        technologies: ['SNN', 'Liquid Neural Networks', 'XGBoost', 'Cybersecurity', 'Python'],
+        color: '#ff3b5c',
+        featured: true
+    },
+    {
+        id: 'kairos',
+        name: 'Kairos ⏳',
+        description: 'Full-duplex, interruptible real-time voice agent built for the Samsung Hackathon — barge-in turn-taking, mid-task corrections and adaptive execution.',
+        icon: 'fas fa-hourglass-half',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Samsung',
+        technologies: ['Voice AI', 'Real-time Agents', 'Full-duplex', 'Python'],
+        color: '#6e40c9',
+        featured: true
+    },
+    {
+        id: 'manganese-copilot',
+        name: 'MOIL Manganese Copilot ⛏️',
+        description: 'SIH 2026 Semifinalist: AI decision copilot for MOIL mining operations that turns telemetry and shift signals into optimal next-shift recovery decisions and yield forecasts.',
+        icon: 'fas fa-mountain',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/manganese',
+        technologies: ['Industrial AI', 'Forecasting', 'Decision Support', 'Python'],
+        color: '#ff9900',
+        featured: true
+    },
+    {
+        id: 'jvalyx',
+        name: 'Jvalyx 🔥',
+        description: 'SIH 2026 Semifinalist: space-based industrial fire triage and consequence intelligence system classifying satellite thermal feeds to forecast risk tiers and blast boundaries.',
+        icon: 'fas fa-fire',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Jvalyx',
+        technologies: ['Satellite AI', 'Thermal Imaging', 'Risk Modelling', 'Python'],
+        color: '#e53935',
+        featured: true
+    },
+    {
+        id: 'rebound',
+        name: 'Rebound 💳',
+        description: 'Razorpay AI Buildathon 2026: autonomous AI revenue recovery engine with smart payment retry routing and churn mitigation.',
+        icon: 'fas fa-credit-card',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Rebound',
+        technologies: ['FinTech AI', 'Agents', 'Payments', 'Python'],
+        color: '#0a84ff',
+        featured: false
+    },
+    {
+        id: 'reggraph-ai',
+        name: 'RegGraph-AI 🕸️',
+        description: 'Regulatory knowledge graph system for compliance mapping, automated regulation analysis and graph-based reasoning over legal and policy documents.',
+        icon: 'fas fa-project-diagram',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/RegGraph-AI',
+        technologies: ['Knowledge Graphs', 'Neo4j', 'LLM', 'Python'],
+        color: '#fe428e',
+        featured: false
+    },
+    {
+        id: 'contextos',
+        name: 'ContextOS ⚡',
+        description: 'Proactive Android background agent that automates meetings, navigation, DND and reminders using contextual situation modeling and on-device AI orchestration.',
+        icon: 'fas fa-mobile-screen',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/ContextOS',
+        technologies: ['Android', 'Autonomous Agents', 'On-device AI', 'Google APIs'],
+        color: '#7c3aed',
+        featured: false
+    },
+    {
+        id: 'githopper',
+        name: 'GitHopper 🦘',
+        description: 'Git repository analysis platform with deep code scanning, technical debt detection, health scoring and real-time monitoring via MCP and AI synthesis.',
+        icon: 'fas fa-code-branch',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/GITHOPPER',
+        technologies: ['MCP', 'Code Analysis', 'AI', 'Developer Tools'],
+        color: '#00b894',
+        featured: false
+    },
+    {
+        id: 'project-tcs',
+        name: 'Project TCS 🏛️',
+        description: 'TCS Hackathon (Consolation Prize): Gemini-powered conversational assistant for municipal permit eligibility, reasoning over civic bylaws.',
+        icon: 'fas fa-landmark',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Project_TCS',
+        technologies: ['Google Gemini', 'Conversational AI', 'GovTech', 'Python'],
+        color: '#0077b5',
+        featured: false
+    },
+    {
+        id: 'llm-benchmark-game',
+        name: 'LLM Benchmark Game 🎮',
+        description: 'Interactive platform comparing multiple LLMs through real-time game-based challenges to evaluate intelligence, speed and accuracy.',
+        icon: 'fas fa-gamepad',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/LLM_BENCHMARK_GAME',
+        technologies: ['LLMs', 'Benchmarking', 'Games', 'Python'],
+        color: '#6e40c9',
+        featured: false
+    },
+    {
+        id: 'x-wellbore',
+        name: 'Kaggle: Wellbore Geology Prediction 🛢️',
+        description: 'Top 150 among 10,760 entrants: ML pipeline predicting subsurface formations from wellbore sensor data using feature engineering, XGBoost and ensembles.',
+        icon: 'fas fa-oil-well',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/KAGGLE-Wellbore_Geology_Prediction',
+        technologies: ['XGBoost', 'Ensembles', 'Kaggle', 'Python'],
+        color: '#ff9900',
+        featured: false
+    },
+    {
+        id: 'x-f1',
+        name: 'Kaggle: F1 Race Classification 🏎️',
+        description: 'Top 25 among 348 entrants: classification model predicting Formula 1 podium finishes from race history, driver stats and circuit features.',
+        icon: 'fas fa-flag-checkered',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/KAGGLE-F1-race-result-classification',
+        technologies: ['Classification', 'Kaggle', 'Sports Analytics', 'Python'],
+        color: '#e10600',
+        featured: false
+    },
+    {
         id: 'kisaanmitra',
         name: 'KisaanMitra 🌾',
         description: 'Multi-Agent System for collective agricultural intelligence — climate insights, autonomous irrigation, market intelligence, and financial inclusion for farmers.',
@@ -33,7 +163,7 @@ const projectsData = [
     {
         id: 'project-astraeus',
         name: 'SIH 2025: 🚀 Project Astraeus',
-        description: 'Digital Twin simulation, Graph Neural Networks, and Reinforcement Learning to solve the "traffic jam in the sky" through satellite scheduling optimization.',
+        description: 'Digital Twin simulation, Graph Neural Networks, and Reinforcement Learning to solve the "traffic jam in the sky" through satellite scheduling optimization. Live demo on Render.',
         icon: 'fas fa-satellite',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/PROJECT_ENTANGLEMENT',
         technologies: ['Graph Neural Networks', 'Reinforcement Learning', 'Digital Twin', 'Python', 'Satellite Systems'],
@@ -63,7 +193,7 @@ const projectsData = [
     {
         id: 'clipbait',
         name: 'Clipbait ✂️',
-        description: 'Effortlessly capture, analyze, and share trending video moments using machine learning and deep learning.',
+        description: 'AI-powered smart clipboard to capture, analyze and understand copied content using ML & DL.',
         icon: 'fas fa-video',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Clipbait',
         technologies: ['Deep Learning', 'Computer Vision', 'Python', 'OpenCV', 'Neural Networks'],
@@ -2239,6 +2369,21 @@ function init3DHackerLab() {
             }
         });
         
+        // Initialize smooth camera variables on window if they don't exist
+        if (!window.targetCameraPosition) {
+            window.targetCameraPosition = new THREE.Vector3();
+            window.targetCameraLookAt = new THREE.Vector3(0, 1.5, 0);
+            window.currentCameraLookAt = new THREE.Vector3(0, 1.5, 0);
+            window.mouseX = 0;
+            window.mouseY = 0;
+            
+            // Add mouse movement listener for parallax effect
+            window.addEventListener('mousemove', (event) => {
+                window.mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                window.mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+        }
+
         // Camera control for robot introduction
         const contactForm = document.getElementById('contact');
         const contactEnd = contactForm ? contactForm.offsetTop + contactForm.offsetHeight - 200 : document.documentElement.scrollHeight * 0.8;
@@ -2254,8 +2399,8 @@ function init3DHackerLab() {
             if (scrollPastContact < robotStandDuration) {
                 const progress = scrollPastContact / robotStandDuration;
                 // Position camera to properly frame the robot
-                camera.position.set(0, 1.2, 4);
-                camera.lookAt(0, 1.0, 0);
+                window.targetCameraPosition.set(0, 1.2, 4);
+                window.targetCameraLookAt.set(0, 1.0, 0);
             } 
             // Phase 2: Smooth zoom to face
             else if (scrollPastContact < robotStandDuration + zoomDuration) {
@@ -2275,8 +2420,8 @@ function init3DHackerLab() {
                 const currentY = startY + (endY - startY) * easedProgress;
                 
                 // Position camera and focus on robot's head area
-                camera.position.set(0.1, currentY, currentZ); // Slight x-offset for better angle
-                camera.lookAt(0, 1.0, 0);  // Look at robot's head level
+                window.targetCameraPosition.set(0.1, currentY, currentZ); // Slight x-offset for better angle
+                window.targetCameraLookAt.set(0, 1.0, 0);  // Look at robot's head level
                 
                 // Only show the introduction text when zoomed in
                 if (zoomProgress > 0.8) {
@@ -2291,10 +2436,10 @@ function init3DHackerLab() {
             const orbitHeightVariation = 0.5;
             
             // Smoother, more controlled orbit
-            camera.position.x = Math.cos(time * orbitSpeed) * cameraRadius;
-            camera.position.y = cameraHeight + Math.sin(time * orbitSpeed * 0.7) * orbitHeightVariation;
-            camera.position.z = Math.sin(time * orbitSpeed) * cameraRadius;
-            camera.lookAt(0, 1.5, 0);
+            window.targetCameraPosition.x = Math.cos(time * orbitSpeed) * cameraRadius;
+            window.targetCameraPosition.y = cameraHeight + Math.sin(time * orbitSpeed * 0.7) * orbitHeightVariation;
+            window.targetCameraPosition.z = Math.sin(time * orbitSpeed) * cameraRadius;
+            window.targetCameraLookAt.set(0, 1.5, 0);
             
             // Store the default camera position for later use
             if (!window.defaultCameraPosition) {
@@ -2302,16 +2447,39 @@ function init3DHackerLab() {
             }
         }
         
+        // Add subtle mouse parallax effect to target camera position
+        window.targetCameraPosition.x += window.mouseX * 0.8;
+        window.targetCameraPosition.y += window.mouseY * 0.8;
+        
+        // Apply smooth interpolation (lerp) to camera position and lookAt
+        const lerpFactor = 0.08; // Adjust this for more/less smoothness
+        
+        if (camera.position.lengthSq() < 0.1) {
+            camera.position.copy(window.targetCameraPosition);
+            window.currentCameraLookAt.copy(window.targetCameraLookAt);
+        } else {
+            camera.position.lerp(window.targetCameraPosition, lerpFactor);
+            window.currentCameraLookAt.lerp(window.targetCameraLookAt, lerpFactor);
+        }
+        camera.lookAt(window.currentCameraLookAt);
+        
         // Enhanced robot animations with scroll-based standing and introduction
         if (hackerFigure.userData.torso) {
             // Get scroll position relative to contact form end
             const contactForm = document.getElementById('contact');
             const contactEnd = contactForm ? contactForm.offsetTop + contactForm.offsetHeight : document.documentElement.scrollHeight * 0.85;
             const scrollPosition = window.scrollY + window.innerHeight;
-            const scrollPercent = Math.min(Math.max((scrollPosition - contactEnd + 400) / 800, 0), 1);
+            const targetScrollPercent = Math.min(Math.max((scrollPosition - contactEnd + 400) / 800, 0), 1);
+            
+            // Smoothly interpolate the scroll percentage for fluid robot movement
+            if (typeof window.smoothScrollPercent === 'undefined') {
+                window.smoothScrollPercent = targetScrollPercent;
+            } else {
+                window.smoothScrollPercent += (targetScrollPercent - window.smoothScrollPercent) * 0.08;
+            }
             
             // Robot stands up, walks, and shows expressions when reaching contact form end
-            const standProgress = scrollPercent; // Use scrollPercent for consistency
+            const standProgress = window.smoothScrollPercent; // Use smoothed scroll for consistency
             if (standProgress > 0) { // When scrolled past contact form
                 
                 // Jumping animation - robot jumps from table when first standing up
