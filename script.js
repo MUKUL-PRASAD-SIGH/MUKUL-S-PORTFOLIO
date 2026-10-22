@@ -272,6 +272,7 @@ function youTubeId(url) {
 // ------------------------------------------------------------ contact form
 
 // Submits to Netlify Forms with the reCAPTCHA token; on localhost the request is simulated.
+// The reCAPTCHA script is heavy, so it loads only once the form is close to the viewport.
 function initContactForm() {
     const form = document.getElementById('contact-form');
     if (!form) return;
@@ -283,6 +284,24 @@ function initContactForm() {
         status.textContent = message;
         status.className = `form-status is-${type}`;
     };
+
+    let captchaRequested = false;
+    const loadCaptcha = () => {
+        if (captchaRequested) return;
+        captchaRequested = true;
+        const script = document.createElement('script');
+        script.src = 'https://www.google.com/recaptcha/api.js';
+        script.async = true;
+        script.onerror = () => show('error', "The spam check couldn't load (an ad blocker?). Please email me directly instead.");
+        document.head.append(script);
+    };
+    const nearby = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        nearby.disconnect();
+        loadCaptcha();
+    }, { rootMargin: '600px 0px' });
+    nearby.observe(form);
+    form.addEventListener('focusin', loadCaptcha, { once: true });
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
