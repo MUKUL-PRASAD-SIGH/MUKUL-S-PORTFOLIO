@@ -48,7 +48,7 @@ function initNav() {
         if (nav.classList.contains('is-open') && !nav.contains(event.target)) setOpen(false);
     });
 
-    // Highlight the link of the section crossing the middle of the viewport.
+    // Highlight the link of the section crossing the middle of the viewport (none over the hero).
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -60,8 +60,8 @@ function initNav() {
             }
         }
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((link) => {
-        const section = document.querySelector(link.hash);
+    ['#home', ...links.map((link) => link.hash)].forEach((hash) => {
+        const section = document.querySelector(hash);
         if (section) observer.observe(section);
     });
 }
@@ -305,7 +305,7 @@ function initContactForm() {
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (!form.reportValidity()) return;
+        if (button.getAttribute('aria-busy') === 'true' || !form.reportValidity()) return;
         const token = window.grecaptcha?.getResponse?.() || '';
         if (!token) {
             show('error', 'Please complete the reCAPTCHA check first.');
