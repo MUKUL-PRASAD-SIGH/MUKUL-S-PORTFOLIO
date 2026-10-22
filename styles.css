@@ -12,7 +12,7 @@
     --border-strong: rgba(255, 255, 255, 0.16);
     --text: #e8eaf2;
     --text-2: #a3a9bd;
-    --text-3: #6b7189;
+    --text-3: #7d839b;
     --cyan: #22d3ee;
     --violet: #a78bfa;
     --pink: #fe428e;
@@ -905,9 +905,12 @@ ol {
 }
 
 .filter .count {
-    color: inherit;
+    color: var(--text-3);
     font: 500 11px/1 var(--mono);
-    opacity: 0.6;
+}
+
+.filter[aria-pressed='true'] .count {
+    color: #4b5063;
 }
 
 .project-grid {
