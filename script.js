@@ -1,6 +1,6 @@
 // Page behaviour: navigation, reveal-on-scroll, the hero terminal, stat counters, the
-// project grid and the contact form. The Three.js background (js/background.js) is
-// loaded lazily once the page has painted, so it never delays the content.
+// project grid, the demo video player and the contact form. The Three.js background
+// (js/background.js) is loaded lazily once the page has painted, so it never delays the content.
 import { projects } from './js/projects.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,6 +18,7 @@ const FILTERS = {
 
 initNav();
 initProjects();
+initLightbox();
 initReveal();
 initTerminal();
 initCounters();
@@ -211,7 +212,7 @@ function projectCard(project) {
     const primary = project.live || project.repo || project.demo;
     const links = [
         project.repo && iconLink(project.repo, 'github', `${project.name} source code on GitHub`),
-        project.demo && iconLink(project.demo, 'play', `Watch the ${project.name} demo`),
+        project.demo && iconLink(project.demo, 'play', `Watch the ${project.name} demo`, `data-video="${youTubeId(project.demo) || ''}" data-title="${escapeHtml(project.name)}"`),
         project.live && iconLink(project.live, 'arrow-up-right', `Open ${project.name} live`),
     ].filter(Boolean).join('');
     const title = primary
@@ -232,8 +233,40 @@ function projectCard(project) {
         </li>`;
 }
 
-function iconLink(href, icon, label) {
-    return `<a class="icon-btn sm" href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"><svg class="icon"><use href="#i-${icon}"/></svg></a>`;
+function iconLink(href, icon, label, attributes = '') {
+    return `<a class="icon-btn sm" href="${escapeHtml(href)}" target="_blank" rel="noopener" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" ${attributes}><svg class="icon"><use href="#i-${icon}"/></svg></a>`;
+}
+
+// ------------------------------------------------------------ demo player
+
+// YouTube demos play in a dialog on the page; other links (and modified clicks) open normally.
+function initLightbox() {
+    const dialog = document.getElementById('lightbox');
+    if (!dialog?.showModal) return;
+    const frame = dialog.querySelector('.lightbox-frame');
+    const title = dialog.querySelector('.lightbox-title');
+    const external = document.getElementById('lightbox-external');
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-video]');
+        if (!link || !link.dataset.video || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const id = encodeURIComponent(link.dataset.video);
+        title.textContent = `${link.dataset.title} — demo`;
+        external.href = link.href;
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${escapeHtml(link.dataset.title)} demo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        dialog.showModal();
+    });
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
+    });
+    // Stop playback when the dialog closes (button, backdrop or Escape).
+    dialog.addEventListener('close', () => { frame.innerHTML = ''; });
+}
+
+function youTubeId(url) {
+    const match = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+    return match ? match[1] : null;
 }
 
 // ------------------------------------------------------------ contact form
