@@ -47,6 +47,7 @@
         <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
         <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
         <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
     </svg>
 
     <!-- 3D background (js/background.js) and a shade that keeps copy readable over it -->
@@ -70,6 +71,7 @@
                 </ul>
             </nav>
             <div class="nav-actions">
+                <a class="btn btn-sm" href="https://mukul-prasad-sigh.github.io/MyResume/RESUME.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>Resume</a>
                 <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
                     <svg class="icon icon-menu"><use href="#i-menu"/></svg>
                     <svg class="icon icon-close"><use href="#i-x"/></svg>
@@ -83,31 +85,31 @@
         <section class="hero" id="home">
             <div class="container">
                 <div class="hero-copy">
-                    <p class="status" data-reveal><span class="status-dot" aria-hidden="true"></span>CSE (AI &amp; ML) · Ramaiah Institute of Technology</p>
+                    <p class="status" data-reveal><span class="status-dot" aria-hidden="true"></span>Pre-final year · B.E. CSE (AI &amp; ML) · MSRIT Bengaluru</p>
                     <h1 class="hero-title" data-reveal style="--d: 1">Mukul <span class="gradient-text">Prasad</span></h1>
                     <p class="hero-role" data-reveal style="--d: 2">Machine Learning Engineer <span>·</span> AI Researcher <span>·</span> Open Source Mentor</p>
-                    <p class="hero-lede" data-reveal style="--d: 3">I build intelligent systems — from deep learning and Graph AI to RAG pipelines and scalable multi-agent systems — currently as an ML Intern at FlyRank and a Research Intern at IEEE Computer Society.</p>
+                    <p class="hero-lede" data-reveal style="--d: 3">I build intelligent systems end to end — multi-agent AI, graph ML and RAG pipelines, and the full-stack products around them. Research Intern at IEEE Computer Society, GSSoC'26 mentor, and previously an ML Intern at FlyRank AI.</p>
                     <div class="hero-actions" data-reveal style="--d: 4">
                         <a class="btn btn-primary" href="#projects">View projects</a>
                         <a class="btn" href="#contact">Get in touch</a>
                         <div class="socials">
                             <a class="icon-btn" href="https://github.com/MUKUL-PRASAD-SIGH" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-                            <a class="icon-btn" href="https://www.linkedin.com/in/MukulPrasad1" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+                            <a class="icon-btn" href="https://www.linkedin.com/in/mukulprasad1" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
                             <a class="icon-btn" href="mailto:mukulprasad958@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
                         </div>
                     </div>
 
                     <div class="terminal" data-terminal data-reveal style="--d: 5">
-                        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>mukul@neural-nexus:~</span></div>
+                        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>mukul@msrit:~</span></div>
                         <div class="terminal-body">
                             <p><span class="t-prompt">$ </span><span class="t-cmd">whoami</span></p>
-                            <p class="t-out">Mukul Prasad — ML Engineer · AI Researcher · Open Source Mentor</p>
-                            <p><span class="t-prompt">$ </span><span class="t-cmd">cat expertise.txt</span></p>
-                            <p class="t-out">Deep Learning &amp; PyTorch · Graph AI &amp; RAG · Multi-Agent Systems</p>
-                            <p><span class="t-prompt">$ </span><span class="t-cmd">./deploy_ai_models.sh --target=production</span></p>
-                            <p class="t-ok">✓ models deployed with sub-2s latency ⚡</p>
-                            <p><span class="t-prompt">$ </span><span class="t-cmd">echo $VISION</span></p>
-                            <p class="t-out">Pioneering the next generation of predictive AI and autonomous agents 🚀</p>
+                            <p class="t-out">ml engineer · ai researcher · gssoc'26 mentor</p>
+                            <p><span class="t-prompt">$ </span><span class="t-cmd">cat focus.txt</span></p>
+                            <p class="t-out">multi-agent systems · graph ML &amp; GNNs · RAG pipelines</p>
+                            <p><span class="t-prompt">$ </span><span class="t-cmd">ls wins/</span></p>
+                            <p class="t-ok">cyreneai-1st-runner-up  hackarena-zonal-champion  sih-2025-merit  kaggle-top-150</p>
+                            <p><span class="t-prompt">$ </span><span class="t-cmd">echo $NOW</span></p>
+                            <p class="t-out">building VectorDrug Repurpose @ IEEE CS 🧬</p>
                             <p><span class="t-prompt">$ </span><span class="cursor" aria-hidden="true"></span></p>
                         </div>
                     </div>
@@ -126,16 +128,16 @@
                 </header>
                 <div class="about-grid">
                     <div class="about-copy card" data-reveal>
-                        <p>I am a passionate CS student specializing in AI/ML at <strong>Ramaiah Institute of Technology</strong>. I'm currently working as an <strong>ML Intern at FlyRank</strong> and a <strong>Research Intern at IEEE Computer Society</strong>, building advanced AI pipelines and drug repurposing models.</p>
-                        <p>Selected as a <strong>Mentor for GSSoC'26</strong> from among 135 mentors. I actively lead technical communities with 3.5K+ active members across MSRIT'28 &amp; '29 and serve as a Founding Core Member of the AWS Cloud Club.</p>
-                        <p>I constantly seek opportunities to push the boundaries of intelligent systems — competing on Kaggle (Top 150 in the international Wellbore Geology Prediction competition) and at national-level hackathons like GenAI Fusion'25 and HackArena 2.0.</p>
-                        <p>When I'm not architecting AI solutions or writing code, I love playing chess and enjoy a good game of football.</p>
+                        <p>I'm a pre-final-year B.E. Computer Science (AI &amp; ML) student at <strong>Ramaiah Institute of Technology</strong>, Bengaluru, with a <strong>9.32 CGPA</strong>. I like taking intelligent systems all the way — from models and data pipelines to the product people actually use.</p>
+                        <p>Right now I'm a <strong>Research Intern at IEEE Computer Society</strong>, building an AI drug-repurposing pipeline and co-authoring an IEEE paper, and an <strong>Open Source Mentor for GSSoC'26</strong>, one of ~135 mentors selected. Before that I was an <strong>ML Intern at FlyRank AI</strong>, working on search intelligence and ML experimentation.</p>
+                        <p>I compete a lot: <strong>1st runner-up</strong> at CyreneAI and GenAI Fusion'25, <strong>Zonal Champion</strong> at HackArena 2.0 (IIIT Delhi), two Smart India Hackathon 2026 semifinals and a <strong>Top 150 of 10,760</strong> on Kaggle. I also lead the MSRIT'28 &amp; '29 communities (3.5K+ members) and was a founding core member of the AWS Cloud Club.</p>
+                        <p>Away from the keyboard: chess and a good game of football.</p>
                         <ul class="focus" aria-label="Focus areas">
-                            <li>🧠 AI/ML Development</li>
-                            <li>☁️ Cloud Computing</li>
-                            <li>💻 Full Stack Development</li>
-                            <li>🔧 Data Structures &amp; Algorithms</li>
-                            <li>🛡️ Ethical Hacking</li>
+                            <li>🤖 Multi-agent systems</li>
+                            <li>🕸️ Graph ML &amp; GNNs</li>
+                            <li>📚 RAG &amp; LLM apps</li>
+                            <li>☁️ AWS &amp; MLOps</li>
+                            <li>💻 Full-stack products</li>
                         </ul>
                     </div>
                     <aside class="about-side">
@@ -145,15 +147,15 @@
                                 <p class="profile-name">Mukul Prasad</p>
                                 <p class="profile-meta">
                                     <span><svg class="icon"><use href="#i-pin"/></svg>Bengaluru, India</span>
-                                    <span><svg class="icon"><use href="#i-cap"/></svg>B.E. CSE (AI &amp; ML), RIT</span>
+                                    <span><svg class="icon"><use href="#i-cap"/></svg>B.E. CSE (AI &amp; ML), RIT · 2028</span>
                                 </p>
                             </div>
                         </div>
                         <dl class="stats">
-                            <div class="stat card" data-reveal style="--d: 2"><dt>Contributions</dt><dd data-count="1648" data-suffix="+">1,648+</dd></div>
-                            <div class="stat card" data-reveal style="--d: 3"><dt>Projects built</dt><dd data-count="18" data-suffix="+">18+</dd></div>
-                            <div class="stat card" data-reveal style="--d: 4"><dt>Technologies</dt><dd data-count="35" data-suffix="+">35+</dd></div>
-                            <div class="stat card" data-reveal style="--d: 5"><dt>Hackathon merits</dt><dd data-count="10" data-suffix="+">10+</dd></div>
+                            <div class="stat card" data-reveal style="--d: 2"><dt>CGPA</dt><dd data-count="9.32">9.32</dd></div>
+                            <div class="stat card" data-reveal style="--d: 3"><dt>GitHub contributions</dt><dd data-count="2700" data-suffix="+">2,700+</dd></div>
+                            <div class="stat card" data-reveal style="--d: 4"><dt>Projects shipped</dt><dd data-count="20" data-suffix="+">20+</dd></div>
+                            <div class="stat card" data-reveal style="--d: 5"><dt>Hackathon wins &amp; finals</dt><dd data-count="12" data-suffix="+">12+</dd></div>
                         </dl>
                     </aside>
                 </div>
@@ -166,7 +168,7 @@
                 <header class="section-head" data-reveal>
                     <div>
                         <p class="eyebrow">02 · Experience</p>
-                        <h2 class="section-title">Work experience</h2>
+                        <h2 class="section-title">Where I've been building</h2>
                     </div>
                 </header>
                 <ol class="timeline">
@@ -176,14 +178,13 @@
                                 <h3>ML Intern</h3>
                                 <p class="role-org">FlyRank AI</p>
                             </div>
-                            <span class="role-date">Jul 2026 – Present</span>
+                            <span class="role-date">Jul 2026 – Aug 2026</span>
                         </div>
                         <ul class="role-points">
-                            <li>Exploring advanced machine learning research and AI-driven product features.</li>
-                            <li>Designing and evaluating multiple state-of-the-art LLM pipelines.</li>
-                            <li>Accelerating experimentation workflows using Python, PyTorch and Scikit-learn.</li>
+                            <li>Worked on search intelligence, data contracts, action scoring and ML experimentation.</li>
+                            <li>Developed a Google Search Ranking &amp; Discoverability capstone using Python, PyTorch, Scikit-learn and LLM workflows.</li>
                         </ul>
-                        <ul class="tags"><li>PyTorch</li><li>LLMs</li><li>Scikit-learn</li></ul>
+                        <ul class="tags"><li>Python</li><li>PyTorch</li><li>Scikit-learn</li><li>LLM workflows</li></ul>
                     </li>
                     <li class="role card" data-reveal>
                         <div class="role-head">
@@ -194,11 +195,10 @@
                             <span class="role-date">Jun 2026 – Present</span>
                         </div>
                         <ul class="role-points">
-                            <li>Selected among 135 mentors nationally for GirlScript Summer of Code '26.</li>
-                            <li>Personally mentored 15+ early-career contributors, fostering open-source development.</li>
-                            <li>Conducted code reviews for 20+ pull requests, enforcing best practices in Python, JavaScript and REST APIs.</li>
+                            <li>Selected among ~135 mentors nationally, supporting developers across AI/ML, Web, DevOps/Cloud, Data Science, Security and Open Source.</li>
+                            <li>Guided 3 developers through React state management, async workflows, CI automation, debugging and code review; earned 60 mentor points.</li>
                         </ul>
-                        <ul class="tags"><li>Mentorship</li><li>Python</li><li>REST API</li></ul>
+                        <ul class="tags"><li>Mentorship</li><li>Code review</li><li>React</li><li>CI automation</li></ul>
                     </li>
                     <li class="role card" data-reveal>
                         <div class="role-head">
@@ -209,51 +209,65 @@
                             <span class="role-date">Feb 2026 – Present</span>
                         </div>
                         <ul class="role-points">
-                            <li>Developing an AI drug repurposing pipeline to accelerate medical discoveries.</li>
-                            <li>Engineering biomedical knowledge graphs representing 14K+ drugs and 20K+ diseases.</li>
-                            <li>Applying Graph Neural Networks with PyTorch Geometric and RDKit for predictive drug-efficacy modelling.</li>
+                            <li>Building VectorDrug Repurpose, a drug-repurposing pipeline spanning 1,500+ drugs, 20K+ genes, 130+ diseases and 50K+ edges, using PyTorch Geometric, RDKit, PubMed, WHO data and 2,048-bit Morgan fingerprints.</li>
+                            <li>Co-authoring an IEEE research paper on the four-component NDPI framework: HGT predictions, chemical similarity, PubMed evidence and WHO equity scoring.</li>
                         </ul>
-                        <ul class="tags"><li>PyTorch Geometric</li><li>RDKit</li><li>Knowledge Graphs</li></ul>
+                        <ul class="tags"><li>PyTorch Geometric</li><li>RDKit</li><li>HGT</li><li>Knowledge Graphs</li></ul>
                     </li>
                 </ol>
 
-                <h3 class="subhead">Clubs &amp; community</h3>
+                <h3 class="subhead">Education</h3>
+                <ul class="clubs is-wide">
+                    <li class="club card" data-reveal>
+                        <h4>B.E. Computer Science &amp; Engineering (AI &amp; ML)</h4>
+                        <span class="club-org">Ramaiah Institute of Technology, Bengaluru</span>
+                        <span class="club-date">Expected Jun 2028 · CGPA 9.32</span>
+                        <p>Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, Compiler Design.</p>
+                    </li>
+                    <li class="club card" data-reveal style="--d: 1">
+                        <h4>Class XII &amp; Class X</h4>
+                        <span class="club-org">St. Arnold H.S. School, Indore</span>
+                        <span class="club-date">2023 · 2021</span>
+                        <p>Class XII: 91.0% · Class X: 95.0%</p>
+                    </li>
+                </ul>
+
+                <h3 class="subhead">Leadership &amp; community</h3>
                 <ul class="clubs">
                     <li class="club card" data-reveal>
-                        <h4>WebMaster @ CIS</h4>
-                        <span class="club-org">IEEE RIT-B</span>
+                        <h4>Community Lead</h4>
+                        <span class="club-org">MSRIT'28 &amp; MSRIT'29 communities</span>
+                        <p>Leading two student communities with 3.5K+ active members.</p>
+                    </li>
+                    <li class="club card" data-reveal style="--d: 1">
+                        <h4>Founding Core Member</h4>
+                        <span class="club-org">AWS Cloud Club, RIT</span>
+                        <span class="club-date">Apr 2025 – Present</span>
+                        <p>Helped establish the campus AWS Cloud Club and its ecosystem.</p>
+                    </li>
+                    <li class="club card" data-reveal style="--d: 2">
+                        <h4>Core Member</h4>
+                        <span class="club-org">Quantum Cluster (QpiAI industry MoU)</span>
+                        <span class="club-date">Feb 2026 – Present</span>
+                        <p>Exploring quantum computing algorithms in a cluster backed by an industry MoU with QpiAI.</p>
+                    </li>
+                    <li class="club card" data-reveal>
+                        <h4>Webmaster</h4>
+                        <span class="club-org">IEEE CIS, RIT-B</span>
                         <span class="club-date">Mar 2026 – Present</span>
                         <p>Managing and developing web infrastructure and community portals.</p>
                     </li>
                     <li class="club card" data-reveal style="--d: 1">
-                        <h4>Technical Core</h4>
-                        <span class="club-org">E-Cell MSRIT</span>
-                        <span class="club-date">May 2026 – Present</span>
-                        <p>Driving technical initiatives and platform development for entrepreneurship events.</p>
+                        <h4>Hackathon Organizer</h4>
+                        <span class="club-org">DeepStation (US) · Google for Developers</span>
+                        <span class="club-date">Feb 2026 – Present</span>
+                        <p>Organizing AI-focused hackathons and technical workshops.</p>
                     </li>
                     <li class="club card" data-reveal style="--d: 2">
-                        <h4>Core Developer '26</h4>
-                        <span class="club-org">DSC RIT</span>
-                        <span class="club-date">Mar 2026 – Present</span>
-                        <p>Developing core technical projects and event management.</p>
-                    </li>
-                    <li class="club card" data-reveal>
-                        <h4>Technical Core</h4>
-                        <span class="club-org">DeepStation Bangalore</span>
-                        <span class="club-date">Feb 2026 – Present</span>
-                        <p>Architecting deep learning pipelines and organizing AI-focused technical workshops.</p>
-                    </li>
-                    <li class="club card" data-reveal style="--d: 1">
-                        <h4>Quantum Core Tech Member</h4>
-                        <span class="club-org">QuantumCluster, RIT Bengaluru</span>
-                        <span class="club-date">Feb 2026 – Present</span>
-                        <p>Playing with qubits and exploring quantum computing algorithms.</p>
-                    </li>
-                    <li class="club card" data-reveal style="--d: 2">
-                        <h4>Founding Core Member</h4>
-                        <span class="club-org">AWS Cloud Club, RIT</span>
-                        <span class="club-date">Apr 2025 – Present</span>
-                        <p>Spearheaded the establishment of the AWS Cloud Club ecosystem.</p>
+                        <h4>Technical Core · Core Developer</h4>
+                        <span class="club-org">E-Cell MSRIT · DSC RIT (formerly GDG)</span>
+                        <span class="club-date">2026 – Present</span>
+                        <p>Building platforms and technical projects for entrepreneurship and developer events.</p>
                     </li>
                 </ul>
             </div>
@@ -269,9 +283,9 @@
                     </div>
                     <div class="filters" role="group" aria-label="Filter projects">
                         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-                        <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
-                        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
-                        <button class="filter" type="button" data-filter="data" aria-pressed="false">Data</button>
+                        <button class="filter" type="button" data-filter="agents" aria-pressed="false">Agents &amp; LLMs</button>
+                        <button class="filter" type="button" data-filter="ml" aria-pressed="false">ML &amp; data</button>
+                        <button class="filter" type="button" data-filter="web" aria-pressed="false">Full-stack</button>
                         <button class="filter" type="button" data-filter="live" aria-pressed="false">Live</button>
                         <button class="filter" type="button" data-filter="demo" aria-pressed="false">Demos</button>
                     </div>
@@ -290,38 +304,44 @@
                 <header class="section-head" data-reveal>
                     <div>
                         <p class="eyebrow">04 · Achievements</p>
-                        <h2 class="section-title">Achievements &amp; competitions</h2>
+                        <h2 class="section-title">Hackathons &amp; competitions</h2>
                     </div>
                 </header>
                 <div class="achieve-grid">
                     <article class="achieve card" data-reveal>
-                        <h3>🏆 Hackathons — wins &amp; merits</h3>
+                        <h3>🏆 Wins &amp; podiums</h3>
                         <ul class="achieve-list">
-                            <li><span class="rank">Champion</span><span class="what">HackArena 2.0 — Zonal Champion</span><span class="where">IIIT Delhi</span></li>
+                            <li><span class="rank">1st RU</span><span class="what">CyreneAI Hackathon</span><span class="where">NeuroSOC · neuromorphic AI security operations centre</span></li>
                             <li><span class="rank">1st RU</span><span class="what">GenAI Fusion'25 Hack</span><span class="where">1st runner-up</span></li>
-                            <li><span class="rank">Merit</span><span class="what">Smart India Hackathon 2025</span><span class="where">SIH'25 merit</span></li>
+                            <li><span class="rank">Champion</span><span class="what">HackArena 2.0, IIIT Delhi</span><span class="where">Zonal Champion &amp; finalist · RegGraph-AI</span></li>
+                            <li><span class="rank">Top 10</span><span class="what">ECE Society BIT Mesra Hack'24</span><span class="where">Top 10 of 1,000 teams · DonorConnect</span></li>
+                            <li><span class="rank">Merit</span><span class="what">Smart India Hackathon 2025</span><span class="where">Project Astraeus</span></li>
+                            <li><span class="rank">Prize</span><span class="what">TCS Hackathon</span><span class="where">Consolation prize · Project TCS</span></li>
                         </ul>
                     </article>
                     <article class="achieve card" data-reveal style="--d: 1">
-                        <h3>🚀 Hackathons — finalists</h3>
+                        <h3>🚀 National finals</h3>
                         <ul class="achieve-list">
-                            <li><span class="rank">Top 10/1,000</span><span class="what">BIT Mesra Hack'24</span><span class="where">Top 10 of 1,000 teams</span></li>
-                            <li><span class="rank">Finalist</span><span class="what">Samsung PRISM'25 &amp; '26</span><span class="where">Finalist, both editions</span></li>
-                            <li><span class="rank">Finalist</span><span class="what">wHACKiest'26 · Hack-A-War'25 · Codecrafter'26 · HackMalenadu'26</span><span class="where">National finals</span></li>
+                            <li><span class="rank">Semis ×2</span><span class="what">Smart India Hackathon 2026</span><span class="where">Manganese Copilot (PS 26009) · Jvalyx</span></li>
+                            <li><span class="rank">Semifinal</span><span class="what">Flipkart GRiD 8.0</span><span class="where">National semifinalist</span></li>
+                            <li><span class="rank">Semifinal</span><span class="what">J.P. Morgan Chase Code for Good'26</span><span class="where">National semifinalist</span></li>
+                            <li><span class="rank">Finalist</span><span class="what">Samsung PRISM'25 &amp; '26</span><span class="where">Finalist in both editions</span></li>
+                            <li><span class="rank">Finalist</span><span class="what">wHACKiest'26 · Hack-A-War'25 · Codecrafter'26 · HackMalenadu'26</span><span class="where">Top 10 at Hack-A-War'25</span></li>
                         </ul>
                     </article>
                     <article class="achieve card" data-reveal>
                         <h3>🤖 ML competitions</h3>
                         <ul class="achieve-list">
-                            <li><span class="rank">Top 150/10,760</span><span class="what">Kaggle · Wellbore Geology Prediction</span><span class="where">International team led by PyJa (as of Jul 2026)</span></li>
-                            <li><span class="rank">Top 25/348</span><span class="what">Kaggle · Formula 1 Race Result Classification</span><span class="where">Polaris Institute of Technology</span></li>
+                            <li><span class="rank">Top 150</span><span class="what">Kaggle · Wellbore Geology Prediction</span><span class="where">Of 10,760 entrants (Jul 2026) · international team led by PyJa</span></li>
+                            <li><span class="rank">Top 25</span><span class="what">Kaggle · F1 Race Result Classification</span><span class="where">Of 348 entrants · Polaris Institute of Technology</span></li>
                         </ul>
                     </article>
                     <article class="achieve card" data-reveal style="--d: 1">
-                        <h3>🎓 Academic</h3>
+                        <h3>🎓 Academic &amp; certifications</h3>
                         <ul class="achieve-list">
-                            <li><span class="rank">9.47 CGPA</span><span class="what">Ramaiah Institute of Technology</span><span class="where">Latest, Sem III</span></li>
-                            <li><span class="rank">9.95 SGPA</span><span class="what">Semester II</span><span class="where">9.61 SGPA in Semester III</span></li>
+                            <li><span class="rank">9.32</span><span class="what">CGPA · Ramaiah Institute of Technology</span><span class="where">SGPA 9.95 in Sem II · 9.61 in Sem III</span></li>
+                            <li><span class="rank">Certified</span><span class="what">AWS Cloud Practitioner Essentials · AWS Fundamentals of AI/ML</span><span class="where">Amazon Web Services</span></li>
+                            <li><span class="rank">Certified</span><span class="what">IBM India Impact GenAI Program · AI Fluency: Framework &amp; Foundations</span><span class="where">IISc Bengaluru · Anthropic</span></li>
                         </ul>
                     </article>
                 </div>
@@ -339,27 +359,39 @@
                 </header>
                 <div class="skills-grid">
                     <div class="skill-group card" data-reveal style="--dot: var(--pink)">
-                        <h3>Programming &amp; Web</h3>
+                        <h3>Languages</h3>
                         <ul class="chips">
-                            <li>Python</li><li>Node.js</li><li>React</li><li>Next.js</li><li>FastAPI</li><li>REST APIs</li><li>WebSocket</li><li>Kotlin</li><li>Jetpack Compose</li><li>Android SDK</li><li>RoomDB</li><li>Tauri (Rust)</li><li>CesiumJS</li><li>asyncio</li><li>C++</li><li>Java</li><li>TypeScript</li>
+                            <li>Python</li><li>C</li><li>C++</li><li>Java</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li><li>Kotlin</li>
                         </ul>
                     </div>
                     <div class="skill-group card" data-reveal style="--d: 1; --dot: var(--cyan)">
-                        <h3>AI / ML stack</h3>
+                        <h3>AI / ML</h3>
                         <ul class="chips">
-                            <li>PyTorch</li><li>TensorFlow</li><li>Hugging Face</li><li>Large Language Models</li><li>Multi-Agent Systems</li><li>Model Context Protocol</li><li>Amazon Bedrock</li><li>Amazon Nova</li><li>Groq</li><li>LangChain / LangGraph</li><li>RAG Pipelines</li><li>GNN</li><li>Reinforcement Learning</li><li>Computer Vision (OpenCV)</li><li>NLP (NER)</li><li>Scikit-learn</li>
+                            <li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Hugging Face</li><li>PyTorch Geometric</li><li>GNNs</li><li>Reinforcement Learning</li><li>XGBoost</li><li>NLP</li><li>OpenCV</li><li>RDKit</li>
                         </ul>
                     </div>
-                    <div class="skill-group card" data-reveal style="--dot: var(--amber)">
-                        <h3>Cloud &amp; DevOps</h3>
+                    <div class="skill-group card" data-reveal style="--d: 2; --dot: var(--violet)">
+                        <h3>LLMs &amp; agents</h3>
                         <ul class="chips">
-                            <li>AWS (Lambda, S3, EC2)</li><li>AWS SageMaker</li><li>Cloud Computing</li><li>Git / GitHub</li><li>Model Deployment</li><li>Microservices</li><li>Low-Latency Processing</li><li>Docker</li><li>CI/CD</li>
+                            <li>LangChain</li><li>LangGraph</li><li>RAG pipelines</li><li>Multi-agent systems</li><li>MCP</li><li>Knowledge graphs</li><li>Vector databases</li><li>Amazon Bedrock</li><li>Amazon Nova</li><li>OpenAI</li><li>Groq</li>
                         </ul>
                     </div>
-                    <div class="skill-group card" data-reveal style="--d: 1; --dot: var(--violet)">
-                        <h3>Databases &amp; tools</h3>
+                    <div class="skill-group card" data-reveal style="--dot: var(--green)">
+                        <h3>Web &amp; backend</h3>
                         <ul class="chips">
-                            <li>PostgreSQL</li><li>MongoDB Atlas</li><li>Redis</li><li>TimescaleDB</li><li>PostGIS</li><li>Chroma DB</li><li>Supabase</li><li>Neo4j</li><li>Open-Source Software</li>
+                            <li>React</li><li>Next.js</li><li>Node.js</li><li>NestJS</li><li>Express</li><li>FastAPI</li><li>Flask</li><li>Django</li><li>REST APIs</li><li>WebSockets</li><li>Firebase</li><li>Tailwind CSS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group card" data-reveal style="--d: 1; --dot: var(--amber)">
+                        <h3>Cloud &amp; MLOps</h3>
+                        <ul class="chips">
+                            <li>AWS Lambda</li><li>S3</li><li>SageMaker</li><li>EC2</li><li>IAM</li><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li><li>Model deployment</li><li>Linux</li><li>Git</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group card" data-reveal style="--d: 2; --dot: #60a5fa">
+                        <h3>Databases</h3>
+                        <ul class="chips">
+                            <li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Redis</li><li>Supabase</li><li>Neo4j</li><li>ChromaDB</li><li>TimescaleDB</li><li>PostGIS</li><li>Hive</li><li>HBase</li>
                         </ul>
                     </div>
                 </div>
@@ -378,7 +410,7 @@
                     <div class="contact-links" data-reveal>
                         <a class="contact-link card" href="mailto:mukulprasad958@gmail.com"><svg class="icon"><use href="#i-mail"/></svg><span>mukulprasad958@gmail.com</span></a>
                         <a class="contact-link card" href="tel:+919977026809"><svg class="icon"><use href="#i-phone"/></svg><span>+91 99770 26809</span></a>
-                        <a class="contact-link card" href="https://www.linkedin.com/in/MukulPrasad1" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg><span>in/MukulPrasad1</span></a>
+                        <a class="contact-link card" href="https://www.linkedin.com/in/mukulprasad1" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg><span>in/mukulprasad1</span></a>
                         <a class="contact-link card" href="https://github.com/MUKUL-PRASAD-SIGH" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg><span>MUKUL-PRASAD-SIGH</span></a>
                     </div>
 
@@ -412,11 +444,13 @@
 
     <footer class="footer">
         <div class="container footer-inner">
-            <p>© <span data-year>2026</span> Mukul Prasad. Built with passion and code.</p>
+            <p>© <span data-year>2026</span> Mukul Prasad · Bengaluru, India</p>
             <nav class="footer-links" aria-label="Footer">
                 <a href="https://github.com/MUKUL-PRASAD-SIGH" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://www.linkedin.com/in/MukulPrasad1" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="mailto:mukulprasad958@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/mukulprasad1" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://codolio.com/profile/mukulprasad" target="_blank" rel="noopener">Codolio</a>
+                <a href="https://instagram.com/mukul_prasad_2030" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://mukul.taplink.in" target="_blank" rel="noopener">All links</a>
                 <a href="#home">Back to top ↑</a>
             </nav>
         </div>

@@ -833,8 +833,13 @@ ol {
 
 .clubs {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 10px;
+}
+
+/* Few items (education): let them stretch to fill the row. */
+.clubs.is-wide {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 }
 
 .club {
@@ -1004,6 +1009,11 @@ ol {
     font-weight: 500;
 }
 
+.project-badge.is-context {
+    background: var(--surface-2);
+    color: var(--text-2);
+}
+
 .project-desc {
     display: -webkit-box;
     overflow: hidden;
@@ -1080,7 +1090,7 @@ ol {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 12px;
 }
 
@@ -1354,8 +1364,7 @@ ol {
             linear-gradient(180deg, rgba(5, 6, 10, 0.55) 0%, rgba(5, 6, 10, 0.7) 100%);
     }
 
-    .achieve-grid,
-    .skills-grid {
+    .achieve-grid {
         grid-template-columns: 1fr;
     }
 }

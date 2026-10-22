@@ -9,9 +9,9 @@ const PROJECT_LIMIT = 9;
 // Project filters, keyed by the data-filter attribute of the buttons.
 const FILTERS = {
     all: () => true,
-    ai: (project) => project.categories.includes('ai'),
+    agents: (project) => project.categories.includes('agents'),
+    ml: (project) => project.categories.includes('ml'),
     web: (project) => project.categories.includes('web'),
-    data: (project) => project.categories.includes('data'),
     live: (project) => Boolean(project.live),
     demo: (project) => Boolean(project.demo),
 };
@@ -226,6 +226,7 @@ function projectCard(project) {
             </div>
             <h3>${title}</h3>
             ${project.badge ? `<p class="project-badge">${escapeHtml(project.badge)}</p>` : ''}
+            ${project.context ? `<p class="project-badge is-context">${escapeHtml(project.context)}</p>` : ''}
             <p class="project-desc">${escapeHtml(project.description)}</p>
             <ul class="tags" aria-label="Tech stack">${project.tech.slice(0, 5).map((tech) => `<li>${escapeHtml(tech)}</li>`).join('')}</ul>
         </li>`;
