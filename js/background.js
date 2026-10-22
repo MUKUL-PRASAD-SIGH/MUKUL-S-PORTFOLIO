@@ -192,8 +192,9 @@ export async function initBackground(container, options = {}) {
         );
         camera.lookAt(rig.target);
 
-        // Wide screens: slide the scene beside the hero/contact copy. Narrow: drop it lower.
-        const framing = wide ? opts.framing : 0;
+        // Wide screens: slide the scene beside the hero/contact copy (further on smaller
+        // laptops, where the copy takes more of the width). Narrow: drop it lower instead.
+        const framing = wide ? opts.framing * lerp(1.3, 1, smoothstep(state.width, 1024, 1440)) : 0;
         state.offsetX = damp(state.offsetX, lerp(framing * hero, framing, intro), 3, dt);
         state.offsetY = damp(state.offsetY, wide ? 0 : 0.14 * hero * (1 - intro), 3, dt);
         applyViewOffset();
