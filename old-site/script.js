@@ -11,134 +11,104 @@ let rgbLight1, rgbLight2, rgbLight3, mainLight;
 // Projects Data Structure and Configuration
 const projectsData = [
     {
-        id: 'project-falcon',
-        name: 'Project Falcon 🦅',
-        description: 'AI-powered public safety intelligence platform with explainable RAG, geospatial crime hotspot detection, criminal network analysis, predictive analytics, anomaly detection and multilingual AI assistants. Live deployment available.',
-        icon: 'fas fa-shield-halved',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Project-Falcon',
-        technologies: ['Explainable RAG', 'Geospatial AI', 'Network Analysis', 'Predictive Analytics', 'Python'],
-        color: '#dc2626',
-        featured: true
-    },
-    {
-        id: 'neurosoc',
-        name: 'NeuroSOC 🧠',
-        description: 'Neuromorphic AI SOC analyst performing real-time threat detection with SNN, LNN and XGBoost ensembles, behavioral profiling, sandbox isolation and feedback retraining. CyreneAI Hackathon 1st Runner-Up.',
-        icon: 'fas fa-user-shield',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Project_NeuroSOC',
-        technologies: ['SNN', 'Liquid Neural Networks', 'XGBoost', 'Cybersecurity', 'Python'],
-        color: '#ff3b5c',
-        featured: true
-    },
-    {
-        id: 'kairos',
-        name: 'Kairos ⏳',
-        description: 'Full-duplex, interruptible real-time voice agent built for the Samsung Hackathon — barge-in turn-taking, mid-task corrections and adaptive execution.',
-        icon: 'fas fa-hourglass-half',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Samsung',
-        technologies: ['Voice AI', 'Real-time Agents', 'Full-duplex', 'Python'],
-        color: '#6e40c9',
-        featured: true
-    },
-    {
-        id: 'manganese-copilot',
-        name: 'MOIL Manganese Copilot ⛏️',
-        description: 'SIH 2026 Semifinalist: AI decision copilot for MOIL mining operations that turns telemetry and shift signals into optimal next-shift recovery decisions and yield forecasts.',
-        icon: 'fas fa-mountain',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/manganese',
-        technologies: ['Industrial AI', 'Forecasting', 'Decision Support', 'Python'],
-        color: '#ff9900',
-        featured: true
-    },
-    {
-        id: 'jvalyx',
-        name: 'Jvalyx 🔥',
-        description: 'SIH 2026 Semifinalist: space-based industrial fire triage and consequence intelligence system classifying satellite thermal feeds to forecast risk tiers and blast boundaries.',
-        icon: 'fas fa-fire',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Jvalyx',
-        technologies: ['Satellite AI', 'Thermal Imaging', 'Risk Modelling', 'Python'],
-        color: '#e53935',
-        featured: true
-    },
-    {
-        id: 'rebound',
-        name: 'Rebound 💳',
-        description: 'Razorpay AI Buildathon 2026: autonomous AI revenue recovery engine with smart payment retry routing and churn mitigation.',
-        icon: 'fas fa-credit-card',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Rebound',
-        technologies: ['FinTech AI', 'Agents', 'Payments', 'Python'],
-        color: '#0a84ff',
-        featured: false
-    },
-    {
         id: 'reggraph-ai',
         name: 'RegGraph-AI 🕸️',
-        description: 'Regulatory knowledge graph system for compliance mapping, automated regulation analysis and graph-based reasoning over legal and policy documents.',
+        description: 'AI-powered regulatory knowledge graph system for intelligent compliance mapping, automated regulation analysis, and graph-based reasoning over legal and policy documents.',
         icon: 'fas fa-project-diagram',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/RegGraph-AI',
-        technologies: ['Knowledge Graphs', 'Neo4j', 'LLM', 'Python'],
+        technologies: ["Next.js", "PostgreSQL", "FastAPI", "LangGraph", "Docker", "CI/CD"],
         color: '#fe428e',
-        featured: false
+        categories: ["ai"]
     },
     {
         id: 'contextos',
         name: 'ContextOS ⚡',
-        description: 'Proactive Android background agent that automates meetings, navigation, DND and reminders using contextual situation modeling and on-device AI orchestration.',
-        icon: 'fas fa-mobile-screen',
+        description: 'Intelligent Android background agent that proactively automates user workflows using contextual situation modeling, adaptive decision-making, autonomous action execution, Google API integrations, memory systems, and on-device AI-powered orchestration.',
+        icon: 'fas fa-mobile-alt',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/ContextOS',
-        technologies: ['Android', 'Autonomous Agents', 'On-device AI', 'Google APIs'],
+        technologies: ["Kotlin", "Jetpack Compose", "Android SDK", "RoomDB", "Groq", "On-device AI"],
         color: '#7c3aed',
-        featured: false
+        categories: ["ai"]
+    },
+    {
+        id: 'neurosoc',
+        name: 'NeuroSOC 🧠',
+        description: 'AI-powered SOC analyst system that performs real-time threat detection using SNN, LNN, and XGBoost ensemble models with behavioral profiling, sandbox isolation, feedback-driven retraining, and full microservices architecture.',
+        icon: 'fas fa-shield-alt',
+        githubUrl: '#',
+        technologies: ["SNN", "LNN", "XGBoost", "Microservices", "Docker", "CI/CD"],
+        color: '#ff3b5c',
+        categories: ["ai", "data"]
     },
     {
         id: 'githopper',
         name: 'GitHopper 🦘',
-        description: 'Git repository analysis platform with deep code scanning, technical debt detection, health scoring and real-time monitoring via MCP and AI synthesis.',
-        icon: 'fas fa-code-branch',
+        description: 'Intelligent Git repository analysis platform that performs deep code scanning, technical debt detection, health scoring, and real-time monitoring using MCP and AI-powered synthesis for actionable developer insights.',
+        icon: 'fab fa-git-alt',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/GITHOPPER',
-        technologies: ['MCP', 'Code Analysis', 'AI', 'Developer Tools'],
+        technologies: ["MCP", "Amazon Bedrock", "React", "Flask", "Docker", "CI/CD"],
         color: '#00b894',
-        featured: false
+        categories: ["ai", "web"]
     },
     {
-        id: 'project-tcs',
-        name: 'Project TCS 🏛️',
-        description: 'TCS Hackathon (Consolation Prize): Gemini-powered conversational assistant for municipal permit eligibility, reasoning over civic bylaws.',
-        icon: 'fas fa-landmark',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Project_TCS',
-        technologies: ['Google Gemini', 'Conversational AI', 'GovTech', 'Python'],
-        color: '#0077b5',
-        featured: false
-    },
-    {
-        id: 'llm-benchmark-game',
+        id: 'llm-benchmark',
         name: 'LLM Benchmark Game 🎮',
-        description: 'Interactive platform comparing multiple LLMs through real-time game-based challenges to evaluate intelligence, speed and accuracy.',
+        description: 'Interactive AI benchmark platform that compares multiple LLMs through real-time game-based challenges and reasoning tasks to evaluate model intelligence, speed, and accuracy.',
         icon: 'fas fa-gamepad',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/LLM_BENCHMARK_GAME',
-        technologies: ['LLMs', 'Benchmarking', 'Games', 'Python'],
+        technologies: ["LLM", "LLMOps", "Microservices", "Groq"],
         color: '#6e40c9',
-        featured: false
+        categories: ["ai", "web"]
     },
     {
-        id: 'x-wellbore',
-        name: 'Kaggle: Wellbore Geology Prediction 🛢️',
-        description: 'Top 150 among 10,760 entrants: ML pipeline predicting subsurface formations from wellbore sensor data using feature engineering, XGBoost and ensembles.',
-        icon: 'fas fa-oil-well',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/KAGGLE-Wellbore_Geology_Prediction',
-        technologies: ['XGBoost', 'Ensembles', 'Kaggle', 'Python'],
-        color: '#ff9900',
-        featured: false
+        id: 'project-astraeus',
+        name: 'PROJECT_ENTANGLEMENT 🚀',
+        description: 'SIH 2025: Project Astraeus — AI-powered Mission Control with digital twin simulation and predictive system monitoring.',
+        icon: 'fas fa-satellite',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/PROJECT_ENTANGLEMENT',
+        technologies: ["GNN", "Reinforcement Learning", "CesiumJS", "Digital Twin", "PyTorch"],
+        color: '#ff6600',
+        categories: ["ai", "data"]
     },
     {
-        id: 'x-f1',
-        name: 'Kaggle: F1 Race Classification 🏎️',
-        description: 'Top 25 among 348 entrants: classification model predicting Formula 1 podium finishes from race history, driver stats and circuit features.',
-        icon: 'fas fa-flag-checkered',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/KAGGLE-F1-race-result-classification',
-        technologies: ['Classification', 'Kaggle', 'Sports Analytics', 'Python'],
-        color: '#e10600',
-        featured: false
+        id: 'hackathon-dashboard',
+        name: 'Hackathon-Dashboard 📊',
+        description: 'Real-time hackathon management dashboard for event tracking, analytics, and participant intelligence.',
+        icon: 'fas fa-chart-bar',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Hackathon-Dashboard',
+        technologies: ["React", "Node.js", "MongoDB", "FullCalendar.js", "Express"],
+        color: '#3178c6',
+        categories: ["web"]
+    },
+    {
+        id: 'novapulse',
+        name: 'NovaPulse 🧠',
+        description: 'Voice-powered multi-agent news intelligence system using Amazon Nova AI for sentiment analysis, trend detection, and automated executive summaries.',
+        icon: 'fas fa-brain',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/NovaPulse',
+        technologies: ["Multi-agent Systems", "DAG", "Amazon Nova", "NER", "asyncio", "FastAPI"],
+        color: '#0099ff',
+        categories: ["ai"]
+    },
+    {
+        id: 'clipbait',
+        name: 'Clipbait ✂️',
+        description: 'AI-powered smart clipboard system to capture, analyze, and understand copied content using ML & DL.',
+        icon: 'fas fa-clipboard',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/ClipBait',
+        technologies: ["Node.js", "HuggingFace", "PostgreSQL", "FastAPI", "WebSockets", "Tauri Rust", "React Native"],
+        color: '#ff3b5c',
+        categories: ["ai", "web"]
+    },
+    {
+        id: 'donorconnect',
+        name: 'DonorConnectT ❤️',
+        description: 'ML & DL based real-time blood donor-recipient intelligent matching and healthcare support system.',
+        icon: 'fas fa-hand-holding-heart',
+        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/DonorConnectT',
+        technologies: ["Next.js", "Geospatial Querying", "RBAC", "JWT", "REST APIs", "WebSocket"],
+        color: '#f44336',
+        categories: ["ai", "web"]
     },
     {
         id: 'kisaanmitra',
@@ -146,139 +116,79 @@ const projectsData = [
         description: 'Multi-Agent System for collective agricultural intelligence — climate insights, autonomous irrigation, market intelligence, and financial inclusion for farmers.',
         icon: 'fas fa-tractor',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/KisaanMitra',
-        technologies: ['Multi-Agent Systems', 'IoT', 'AI', 'Python', 'Web3'],
+        technologies: ["Redis", "MCP", "PostgreSQL", "TimescaleDB", "PostGIS", "TensorFlow", "Python"],
         color: '#ffc107',
-        featured: true
+        categories: ["ai", "data"]
     },
     {
-        id: 'novapulse',
-        name: 'NovaPulse 🧠',
-        description: 'Voice-powered multi-agent news intelligence system using Amazon Nova AI for sentiment analysis, trend detection, and automated summaries.',
-        icon: 'fas fa-brain',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/NovaPulse',
-        technologies: ['Amazon Nova AI', 'Voice Tech', 'Sentiment Analysis', 'Python', 'NLP'],
-        color: '#00ccff',
-        featured: true
-    },
-    {
-        id: 'project-astraeus',
-        name: 'SIH 2025: 🚀 Project Astraeus',
-        description: 'Digital Twin simulation, Graph Neural Networks, and Reinforcement Learning to solve the "traffic jam in the sky" through satellite scheduling optimization. Live demo on Render.',
-        icon: 'fas fa-satellite',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/PROJECT_ENTANGLEMENT',
-        technologies: ['Graph Neural Networks', 'Reinforcement Learning', 'Digital Twin', 'Python', 'Satellite Systems'],
-        color: '#fe428e',
-        featured: true
-    },
-    {
-        id: 'donorconnect',
-        name: 'DonorConnect ❤️',
-        description: 'Harnesses ML & DL to intelligently match donors and recipients in real time for life-saving connections.',
-        icon: 'fas fa-hand-holding-heart',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/DonorConnectT',
-        technologies: ['Machine Learning', 'Deep Learning', 'React', 'Node.js', 'Real-time Matching'],
-        color: '#f44336',
-        featured: true
-    },
-    {
-        id: 'neuracity',
-        name: 'NEURACITY 🏙️',
-        description: 'Neural/ML toolkit for city modelling and visualization — traffic optimization, zoning intelligence, and urban simulation.',
-        icon: 'fas fa-city',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/NEURACITY',
-        technologies: ['Machine Learning', 'Urban Simulation', 'Python', 'Data Visualization', 'City Modelling'],
-        color: '#6e40c9',
-        featured: false
-    },
-    {
-        id: 'clipbait',
-        name: 'Clipbait ✂️',
-        description: 'AI-powered smart clipboard to capture, analyze and understand copied content using ML & DL.',
-        icon: 'fas fa-video',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Clipbait',
-        technologies: ['Deep Learning', 'Computer Vision', 'Python', 'OpenCV', 'Neural Networks'],
-        color: '#9c27b0',
-        featured: false
-    },
-    {
-        id: 'glamglow',
-        name: 'GlamGlow ✨',
-        description: 'A smart beauty product recommender leveraging ML to personalize your glow-up journey.',
-        icon: 'fas fa-sparkles',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/GlamGlow',
-        technologies: ['Machine Learning', 'Python', 'Recommendation System', 'Flask', 'Scikit-learn'],
-        color: '#e91e63',
-        featured: false
-    },
-    {
-        id: 'healthcare-dashboard',
-        name: 'HealthCare System Dashboard 🏥',
-        description: 'Empowering healthcare analytics and insights using real-time ML-powered dashboards.',
-        icon: 'fas fa-heartbeat',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/HealthCare-System-Dashboard',
-        technologies: ['Machine Learning', 'React', 'Node.js', 'MongoDB', 'Data Analytics'],
-        color: '#f44336',
-        featured: false
-    },
-    {
-        id: 'urban-planning',
-        name: 'Urban Planning AI 🌆',
-        description: 'Optimizing city layouts and urban solutions through intelligent AI modeling.',
-        icon: 'fas fa-building',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/URBAN-PLANNING',
-        technologies: ['AI Modeling', 'Python', 'TensorFlow', 'Geospatial Analysis', 'Computer Vision'],
-        color: '#4caf50',
-        featured: false
-    },
-    {
-        id: 'hackathon-dashboard',
-        name: 'Hackathon Dashboard 📊',
-        description: 'A real-time dashboard to streamline and manage hackathon events and submissions.',
-        icon: 'fas fa-chart-bar',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/Hackathon-Dashboard',
-        technologies: ['Real-time Analytics', 'React', 'Node.js', 'WebSocket', 'Event Management'],
-        color: '#3178c6',
-        featured: false
-    },
-    {
-        id: 'vaaya-project',
+        id: 'vaaya',
         name: 'VAAYA-PROJECT ✈️',
         description: 'Smart travel platform blending Google Maps + Reels discovery + gamified exploration quests for travelers and local earners.',
         icon: 'fas fa-plane',
         githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/VAAYA-PROJECT',
-        technologies: ['Full Stack', 'Google Maps API', 'React', 'Node.js', 'Gamification'],
-        color: '#0077b5',
-        featured: false
+        technologies: ["MongoDB Atlas", "OpenCV", "MobileNet", "RESTful API", "TensorFlow Lite"],
+        color: '#00ccff',
+        categories: ["ai", "web"]
     },
     {
         id: 'vootex',
         name: 'VoOTEX 🎙️',
         description: 'Voice-to-text transcription pipeline with speaker diarization, noise handling, and post-processing intelligence.',
         icon: 'fas fa-microphone',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/VoOTEX',
-        technologies: ['Voice Tech', 'Speech-to-Text', 'NLP', 'Python', 'Diarization'],
-        color: '#f8d847',
-        featured: false
+        githubUrl: '#',
+        technologies: ["Speech-to-Text", "NLP", "Diarization"],
+        color: '#6e40c9',
+        categories: ["ai"]
     },
     {
         id: 'x-forecast',
         name: 'X-FORECAST 📈',
         description: 'Advanced time-series forecasting models and dashboards for demand prediction, analytics, and trend intelligence.',
         icon: 'fas fa-chart-line',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/X-FORECAST',
-        technologies: ['Forecasting', 'Time-series', 'Analytics', 'Machine Learning', 'Python'],
-        color: '#ff9900',
-        featured: false
+        githubUrl: '#',
+        technologies: ["Time-Series", "Prophet", "ARIMA", "Data Analytics"],
+        color: '#00b894',
+        categories: ["data", "ai"]
     },
     {
         id: 'finance-bud',
         name: 'finance-bud 💰',
         description: 'Intelligent personal finance manager with budgeting automation, expense analytics, and financial insights.',
         icon: 'fas fa-wallet',
-        githubUrl: 'https://github.com/MUKUL-PRASAD-SIGH/finance-bud',
-        technologies: ['FinTech AI', 'React', 'Node.js', 'Data Analytics', 'Finance Management'],
-        color: '#00c853',
-        featured: false
+        githubUrl: '#',
+        technologies: ["Data Analytics", "Automation", "Web Dev"],
+        color: '#ffc107',
+        categories: ["ai", "web"]
+    },
+    {
+        id: 'glamglow',
+        name: 'GlamGlow ✨',
+        description: 'ML-powered beauty product recommendation engine for personalized skincare and product discovery.',
+        icon: 'fas fa-sparkles',
+        githubUrl: '#',
+        technologies: ["Recommendation Systems", "ML", "Data Mining"],
+        color: '#fe428e',
+        categories: ["ai", "data"]
+    },
+    {
+        id: 'healthcare-dashboard',
+        name: 'HealthCare-System-Dashboard 🏥',
+        description: 'Real-time healthcare analytics dashboard powered by ML-driven insights and monitoring pipelines.',
+        icon: 'fas fa-heartbeat',
+        githubUrl: '#',
+        technologies: ["Analytics", "Dashboard", "ML"],
+        color: '#3178c6',
+        categories: ["data", "web"]
+    },
+    {
+        id: 'neuracity',
+        name: 'NEURACITY 🏙️',
+        description: 'Neural/ML toolkit for city modelling and visualization — traffic optimization, zoning intelligence, and urban simulation.',
+        icon: 'fas fa-city',
+        githubUrl: '#',
+        technologies: ["Urban Simulation", "ML", "Visualization"],
+        color: '#0099ff',
+        categories: ["ai", "data"]
     }
 ];
 
@@ -333,14 +243,28 @@ const projectsConfig = {
 };
 
 // Function to create project card HTML and insert into DOM
-function generateProjectCards() {
+function generateProjectCards(filterCategory = 'all') {
     const grid = document.getElementById('projects-grid');
     if (!grid) return;
 
     // Clear existing
     grid.innerHTML = '';
 
-    projectsData.forEach((p, idx) => {
+    const filteredProjects = filterCategory === 'all' 
+        ? projectsData 
+        : projectsData.filter(p => p.categories && p.categories.includes(filterCategory));
+
+    // Also update filter buttons UI if present
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filterCategory) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+
+
+    filteredProjects.forEach((p, idx) => {
         const card = document.createElement('a');
         card.className = 'project-card';
         card.setAttribute('role', 'listitem');
@@ -363,7 +287,6 @@ function generateProjectCards() {
                     <div class="project-icon"><i class="${p.icon}" aria-hidden="true"></i></div>
                     <h4 class="project-name">${p.name}</h4>
                 </div>
-                <div class="project-date" aria-label="${p.featured ? 'Featured project' : 'Regular project'}">${p.featured ? 'Featured' : ''}</div>
             </div>
             <div class="project-content">
                 <p class="project-description">${p.description}</p>
@@ -569,9 +492,11 @@ projectStyle.textContent = `
     /* Enhanced cyberpunk project styling */
     .projects-grid { 
         gap: 2.5rem; 
-        display: grid; 
-        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); 
-        padding: 2rem 0;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 2rem 1rem;
+        scroll-behavior: smooth;
     }
     
     .project-card { 
@@ -580,6 +505,8 @@ projectStyle.textContent = `
         color: inherit; 
         position: relative;
         overflow: hidden;
+        flex: 0 0 min(90vw, 380px); /* Fixed width for horizontal scroll */
+        scroll-snap-align: center;
         border-radius: 20px;
         border: 3px solid;
         padding: 0;
@@ -754,63 +681,7 @@ projectStyle.textContent = `
         box-shadow: 0 0 0 6px rgba(0, 204, 255, 0.25);
     }
     
-    /* Glitch Animation for Hero Title */
-    .hero-title {
-        position: relative;
-        display: inline-block;
-        animation: glitch 3s infinite alternate;
-        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.5);
-    }
-    
-    .hero-title::before, .hero-title::after {
-        content: "MUKUL PRASAD";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        overflow: hidden;
-        background: transparent;
-        color: white;
-        clip: rect(0, 900px, 0, 0);
-    }
-    
-    .hero-title::before {
-        left: -2px;
-        text-shadow: 2px 0 #ff00ff;
-        animation: glitch-anim 2.5s infinite linear alternate-reverse;
-    }
-    
-    .hero-title::after {
-        left: 2px;
-        text-shadow: -2px 0 #00ffff;
-        animation: glitch-anim-2 3s infinite linear alternate-reverse;
-    }
-    
-    @keyframes glitch-anim {
-        0% { clip: rect(10px, 9999px, 86px, 0); transform: skew(0.5deg); }
-        5% { clip: rect(20px, 9999px, 5px, 0); transform: skew(0.1deg); }
-        10% { clip: rect(50px, 9999px, 70px, 0); transform: skew(0.3deg); }
-        15% { clip: rect(80px, 9999px, 15px, 0); transform: skew(0.2deg); }
-        20% { clip: rect(25px, 9999px, 45px, 0); transform: skew(0.7deg); }
-        25% { clip: rect(12px, 9999px, 80px, 0); transform: skew(0.4deg); }
-        30% { clip: rect(66px, 9999px, 33px, 0); transform: skew(0.8deg); }
-        35% { clip: rect(98px, 9999px, 12px, 0); transform: skew(0.1deg); }
-        40% { clip: rect(10px, 9999px, 90px, 0); transform: skew(0.9deg); }
-        100% { clip: rect(2px, 9999px, 86px, 0); transform: skew(0.5deg); }
-    }
-    
-    @keyframes glitch-anim-2 {
-        0% { clip: rect(35px, 9999px, 2px, 0); transform: skew(0.8deg); }
-        5% { clip: rect(4px, 9999px, 30px, 0); transform: skew(0.3deg); }
-        10% { clip: rect(70px, 9999px, 15px, 0); transform: skew(0.6deg); }
-        15% { clip: rect(22px, 9999px, 60px, 0); transform: skew(0.2deg); }
-        20% { clip: rect(50px, 9999px, 20px, 0); transform: skew(0.9deg); }
-        25% { clip: rect(15px, 9999px, 90px, 0); transform: skew(0.1deg); }
-        30% { clip: rect(88px, 9999px, 40px, 0); transform: skew(0.4deg); }
-        35% { clip: rect(5px, 9999px, 50px, 0); transform: skew(0.7deg); }
-        40% { clip: rect(40px, 9999px, 80px, 0); transform: skew(0.5deg); }
-        100% { clip: rect(10px, 9999px, 20px, 0); transform: skew(0.6deg); }
-    }
+
 
     /* Prefers-reduced-motion support */
     @media (prefers-reduced-motion: reduce) { 
@@ -826,9 +697,8 @@ projectStyle.textContent = `
     /* Responsive adjustments */
     @media (max-width: 768px) {
         .projects-grid { 
-            grid-template-columns: 1fr;
             gap: 1.5rem;
-            padding: 1rem 0;
+            padding: 1rem 1rem;
         }
         .project-card .project-header,
         .project-card .project-content {
@@ -2369,21 +2239,6 @@ function init3DHackerLab() {
             }
         });
         
-        // Initialize smooth camera variables on window if they don't exist
-        if (!window.targetCameraPosition) {
-            window.targetCameraPosition = new THREE.Vector3();
-            window.targetCameraLookAt = new THREE.Vector3(0, 1.5, 0);
-            window.currentCameraLookAt = new THREE.Vector3(0, 1.5, 0);
-            window.mouseX = 0;
-            window.mouseY = 0;
-            
-            // Add mouse movement listener for parallax effect
-            window.addEventListener('mousemove', (event) => {
-                window.mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-                window.mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-            });
-        }
-
         // Camera control for robot introduction
         const contactForm = document.getElementById('contact');
         const contactEnd = contactForm ? contactForm.offsetTop + contactForm.offsetHeight - 200 : document.documentElement.scrollHeight * 0.8;
@@ -2399,8 +2254,8 @@ function init3DHackerLab() {
             if (scrollPastContact < robotStandDuration) {
                 const progress = scrollPastContact / robotStandDuration;
                 // Position camera to properly frame the robot
-                window.targetCameraPosition.set(0, 1.2, 4);
-                window.targetCameraLookAt.set(0, 1.0, 0);
+                camera.position.set(0, 1.2, 4);
+                camera.lookAt(0, 1.0, 0);
             } 
             // Phase 2: Smooth zoom to face
             else if (scrollPastContact < robotStandDuration + zoomDuration) {
@@ -2420,8 +2275,8 @@ function init3DHackerLab() {
                 const currentY = startY + (endY - startY) * easedProgress;
                 
                 // Position camera and focus on robot's head area
-                window.targetCameraPosition.set(0.1, currentY, currentZ); // Slight x-offset for better angle
-                window.targetCameraLookAt.set(0, 1.0, 0);  // Look at robot's head level
+                camera.position.set(0.1, currentY, currentZ); // Slight x-offset for better angle
+                camera.lookAt(0, 1.0, 0);  // Look at robot's head level
                 
                 // Only show the introduction text when zoomed in
                 if (zoomProgress > 0.8) {
@@ -2436,10 +2291,10 @@ function init3DHackerLab() {
             const orbitHeightVariation = 0.5;
             
             // Smoother, more controlled orbit
-            window.targetCameraPosition.x = Math.cos(time * orbitSpeed) * cameraRadius;
-            window.targetCameraPosition.y = cameraHeight + Math.sin(time * orbitSpeed * 0.7) * orbitHeightVariation;
-            window.targetCameraPosition.z = Math.sin(time * orbitSpeed) * cameraRadius;
-            window.targetCameraLookAt.set(0, 1.5, 0);
+            camera.position.x = Math.cos(time * orbitSpeed) * cameraRadius;
+            camera.position.y = cameraHeight + Math.sin(time * orbitSpeed * 0.7) * orbitHeightVariation;
+            camera.position.z = Math.sin(time * orbitSpeed) * cameraRadius;
+            camera.lookAt(0, 1.5, 0);
             
             // Store the default camera position for later use
             if (!window.defaultCameraPosition) {
@@ -2447,39 +2302,16 @@ function init3DHackerLab() {
             }
         }
         
-        // Add subtle mouse parallax effect to target camera position
-        window.targetCameraPosition.x += window.mouseX * 0.8;
-        window.targetCameraPosition.y += window.mouseY * 0.8;
-        
-        // Apply smooth interpolation (lerp) to camera position and lookAt
-        const lerpFactor = 0.08; // Adjust this for more/less smoothness
-        
-        if (camera.position.lengthSq() < 0.1) {
-            camera.position.copy(window.targetCameraPosition);
-            window.currentCameraLookAt.copy(window.targetCameraLookAt);
-        } else {
-            camera.position.lerp(window.targetCameraPosition, lerpFactor);
-            window.currentCameraLookAt.lerp(window.targetCameraLookAt, lerpFactor);
-        }
-        camera.lookAt(window.currentCameraLookAt);
-        
         // Enhanced robot animations with scroll-based standing and introduction
         if (hackerFigure.userData.torso) {
             // Get scroll position relative to contact form end
             const contactForm = document.getElementById('contact');
             const contactEnd = contactForm ? contactForm.offsetTop + contactForm.offsetHeight : document.documentElement.scrollHeight * 0.85;
             const scrollPosition = window.scrollY + window.innerHeight;
-            const targetScrollPercent = Math.min(Math.max((scrollPosition - contactEnd + 400) / 800, 0), 1);
-            
-            // Smoothly interpolate the scroll percentage for fluid robot movement
-            if (typeof window.smoothScrollPercent === 'undefined') {
-                window.smoothScrollPercent = targetScrollPercent;
-            } else {
-                window.smoothScrollPercent += (targetScrollPercent - window.smoothScrollPercent) * 0.08;
-            }
+            const scrollPercent = Math.min(Math.max((scrollPosition - contactEnd + 400) / 800, 0), 1);
             
             // Robot stands up, walks, and shows expressions when reaching contact form end
-            const standProgress = window.smoothScrollPercent; // Use smoothed scroll for consistency
+            const standProgress = scrollPercent; // Use scrollPercent for consistency
             if (standProgress > 0) { // When scrolled past contact form
                 
                 // Jumping animation - robot jumps from table when first standing up
@@ -3072,5 +2904,130 @@ function initAssistantAnimations() {
     // No animations needed - just space for the robot to be visible
     console.log('Assistant section ready for robot interaction');
 }
+
+// Generic Carousel Scroll Function
+window.scrollCarousel = function(containerId, direction) {
+    const container = document.getElementById(containerId);
+    if (container) {
+        const scrollAmount = 350 * direction;
+        container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+};
+
+// Horizontal Scroll Carousel Logic
+function initCarousels() {
+    const projectsGrid = document.getElementById('projects-grid');
+    
+    // Add event listeners for project filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const filter = e.target.dataset.filter;
+            generateProjectCards(filter);
+            
+            // Reset scroll position
+            if (projectsGrid) projectsGrid.scrollLeft = 0;
+        });
+    });
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+
+    if (projectsGrid && scrollLeftBtn && scrollRightBtn) {
+        scrollLeftBtn.addEventListener('click', () => window.scrollCarousel('projects-grid', -1));
+        scrollRightBtn.addEventListener('click', () => window.scrollCarousel('projects-grid', 1));
+    }
+
+    // Advanced Drag to Scroll for all grids
+    const grids = document.querySelectorAll('.projects-grid');
+    grids.forEach(slider => {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            slider.style.scrollSnapType = 'none'; // Disable snap while dragging for smoother feel
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.style.scrollSnapType = 'x mandatory';
+        });
+        
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+            slider.style.scrollSnapType = 'x mandatory';
+        });
+        
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2; // Scroll-fast multiplier
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    });
+
+    // Auto Scroll Logic for Clubs Experience
+    const autoScrollCarousels = document.querySelectorAll('.auto-scroll-carousel');
+    let autoScrollStopped = false;
+    
+    // Stop auto-scroll on click anywhere
+    document.addEventListener('mousedown', () => {
+        autoScrollStopped = true;
+    });
+
+    autoScrollCarousels.forEach(carousel => {
+        let scrollSpeed = 0.5; 
+        let isHovered = false;
+
+        carousel.addEventListener('mouseenter', () => isHovered = true);
+        carousel.addEventListener('mouseleave', () => isHovered = false);
+
+        function autoScroll() {
+            if (!autoScrollStopped && !isHovered) {
+                carousel.scrollLeft += scrollSpeed;
+                // Loop back to start
+                if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 1) {
+                    carousel.scrollLeft = 0;
+                }
+            }
+            requestAnimationFrame(autoScroll);
+        }
+        
+        // Start auto-scroll
+        requestAnimationFrame(autoScroll);
+    });
+
+    // Mouse tracking for exp-card hover glow effects
+    const expCards = document.querySelectorAll('.exp-card');
+    expCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouseX', `${x}px`);
+            card.style.setProperty('--mouseY', `${y}px`);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initCarousels();
+    
+    // Project filtering logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    if (filterBtns.length > 0) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                generateProjectCards(filter);
+            });
+        });
+    }
+});
 
 console.log('🎯 Script loaded successfully!');

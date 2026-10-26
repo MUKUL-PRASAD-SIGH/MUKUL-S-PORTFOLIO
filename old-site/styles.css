@@ -74,9 +74,13 @@ section {
 .section-title {
     text-align: center;
     margin-bottom: 3rem;
-    font-size: 2.5rem;
-    color: var(--primary-color);
-    text-shadow: 2px 2px 4px rgba(0, 255, 0, 0.3);
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+    letter-spacing: -1px;
 }
 
 /* AI/ML Hero Section */
@@ -84,7 +88,7 @@ section {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     position: relative;
     z-index: 10;
     gap: 2rem;
@@ -820,16 +824,110 @@ section {
     text-align: center;
 }
 
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.about-text {
+    text-align: left;
+}
+
+.about-text h3 {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.about-text h3:first-child {
+    margin-top: 0;
+}
+
+.about-text p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(0, 255, 0, 0.1);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
 /* Experience Section */
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     gap: 2rem;
     margin: 2rem auto;
     max-width: 1200px;
-    padding: 0 1.5rem;
+    padding: 1rem 1.5rem 2rem 1.5rem;
     width: 100%;
     box-sizing: border-box;
+    scroll-behavior: smooth;
+    cursor: grab;
+}
+
+.projects-grid:active {
+    cursor: grabbing;
+}
+
+.projects-grid::-webkit-scrollbar {
+    height: 8px;
+}
+.projects-grid::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.projects-grid::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 10px;
+}
+.projects-grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.4);
 }
 
 .skill-category {
@@ -1136,8 +1234,8 @@ section {
 .project-description {
     color: rgba(255, 255, 255, 0.8);
     line-height: 1.7;
-    margin: 1rem 0 1.5rem;
-    font-size: 0.95rem;
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
     flex-grow: 1;
     font-weight: 300;
 }
@@ -1237,7 +1335,7 @@ section {
 .contact-form {
     max-width: 600px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 1.2rem;
     background: rgba(0, 0, 0, 0.8);
     border-radius: 8px;
     box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
@@ -1635,7 +1733,7 @@ section {
 .learning-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 1.2rem;
     background: rgba(15, 23, 42, 0.7);
     border-radius: 1rem;
     border: 1px solid rgba(74, 222, 128, 0.1);
@@ -1758,14 +1856,30 @@ section {
 
 /* Projects Section */
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     gap: 2rem;
+    padding-bottom: 2rem; /* Give room for scrollbar */
+    scroll-behavior: smooth;
+}
+.projects-grid::-webkit-scrollbar {
+    height: 8px;
+}
+.projects-grid::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.projects-grid::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 10px;
 }
 
 .project-card {
     position: relative;
     height: 300px;
+    flex: 0 0 320px; /* Fixed width for scrolling */
+    scroll-snap-align: center;
     background: rgba(0, 0, 0, 0.8);
     border-radius: 10px;
     overflow: hidden;
@@ -1828,7 +1942,7 @@ section {
 /* Footer */
 footer {
     text-align: center;
-    padding: 2rem;
+    padding: 1.2rem;
     background: rgba(0, 0, 0, 0.8);
 }
 
@@ -1971,6 +2085,43 @@ footer {
 }
 
 /* Projects Showcase Section - New Implementation */
+
+/* Filter Controls for Projects */
+.filter-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.filter-btn.active {
+    background: rgba(0, 204, 255, 0.15);
+    border-color: #00ccff;
+    color: #00ccff;
+    box-shadow: 0 0 15px rgba(0, 204, 255, 0.2);
+}
+
 .projects-showcase {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1988,14 +2139,14 @@ footer {
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
-    padding: 2rem;
+    padding: 1.2rem;
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     cursor: pointer;
     text-decoration: none;
     color: inherit;
-    min-height: 380px;
+    min-height: 250px;
     display: flex;
     flex-direction: column;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -2155,8 +2306,8 @@ footer {
 .project-description {
     color: rgba(255, 255, 255, 0.8);
     line-height: 1.7;
-    margin: 1rem 0 1.5rem;
-    font-size: 0.95rem;
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
     flex-grow: 1;
     font-weight: 300;
     text-align: center;
@@ -2523,3 +2674,443 @@ footer {
         0 0 20px rgba(255, 255, 0, 0.2);
     animation-duration: 1.5s;
 }
+
+/* ==============================================================
+   Experience & Education Section
+   ============================================================== */
+.experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.experience-column {
+    background: rgba(10, 15, 30, 0.6);
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.05),
+                0 15px 35px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.experience-column:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 255, 0.3);
+}
+
+.column-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.column-title i {
+    color: #00ffff;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 20px;
+    bottom: -2.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #00ffff, rgba(0, 255, 255, 0.1));
+}
+
+.timeline-item:last-child::before {
+    display: none;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #000;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    background: #00ffff;
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 1);
+}
+
+.timeline-content h4 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-meta {
+    font-size: 0.9rem;
+    color: #00ffff;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-family: 'Fira Code', monospace;
+}
+
+.timeline-content p {
+    color: #b0c4de;
+    line-height: 1.6;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================================================
+   Achievements Section
+   ============================================================== */
+.achievements-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 2rem; /* Give room for scrollbar */
+    position: relative;
+    z-index: 10;
+    scroll-behavior: smooth;
+}
+.achievements-grid::-webkit-scrollbar {
+    height: 8px;
+}
+.achievements-grid::-webkit-scrollbar-track {
+    background: rgba(255, 0, 255, 0.05);
+    border-radius: 10px;
+}
+.achievements-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 0, 255, 0.2);
+    border-radius: 10px;
+}
+
+.achievement-card {
+    position: relative;
+    flex: 0 0 min(90vw, 380px); /* Fixed width for scroll */
+    scroll-snap-align: center;
+    background: rgba(10, 15, 30, 0.7);
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    border-radius: 15px;
+    padding: 1.2rem;
+    backdrop-filter: blur(20px);
+    transition: border-color 0.4s ease;
+    box-shadow: inset 0 0 15px rgba(255, 0, 255, 0.1),
+                0 15px 35px rgba(0, 0, 0, 0.4);
+    transform-style: preserve-3d;
+    cursor: crosshair;
+    animation: borderPulseMagenta 4s ease-in-out infinite;
+}
+
+@keyframes borderPulseMagenta {
+    0%, 100% { border-color: rgba(255, 0, 255, 0.3); box-shadow: 0 0 10px rgba(255, 0, 255, 0.2); }
+    50% { border-color: rgba(255, 0, 255, 0.7); box-shadow: 0 0 20px rgba(255, 0, 255, 0.5); }
+}
+
+.achievement-card:hover {
+    border-color: #ff00ff;
+}
+
+.achievement-card-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255,0,255,0.2) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.achievement-card:hover .achievement-card-glow {
+    opacity: 1;
+}
+
+.achievement-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transform: translateZ(30px);
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ff00ff, #00ffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.5));
+    transform: translateZ(50px);
+}
+
+.achievement-info {
+    transform: translateZ(20px);
+}
+
+.achievement-info h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.achievement-info p {
+    color: #b0c4de;
+    line-height: 1.5;
+    font-size: 0.85rem;
+}
+
+.achievement-info strong {
+    color: #00ffff;
+    font-weight: 700;
+}
+
+/* ==============================================================
+   Sexy Work Experience Cards (Vanilla Tilt)
+   ============================================================== */
+.exp-cards-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 2rem;
+    width: 100%;
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+    scroll-behavior: smooth;
+}
+.exp-cards-container::-webkit-scrollbar {
+    height: 8px;
+}
+.exp-cards-container::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.exp-cards-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.exp-card {
+    position: relative;
+    flex: 0 0 min(90vw, 380px); /* Fixed width for scroll */
+    scroll-snap-align: center;
+    background: rgba(10, 15, 30, 0.5);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1),
+                0 15px 35px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    background-clip: padding-box;
+    border-image: linear-gradient(45deg, #00ffff, transparent, #00ffff) 1;
+    animation: borderPulse 4s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transition: border-color 0.4s ease;
+    cursor: crosshair;
+}
+
+@keyframes borderPulse {
+    0%, 100% { border-color: rgba(0, 255, 255, 0.3); box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1); }
+    50% { border-color: rgba(0, 255, 255, 0.7); box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.3); }
+}
+
+.exp-card:hover {
+    border-color: rgba(0, 255, 255, 0.8);
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.2),
+                0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.exp-card-glow {
+    position: absolute;
+    top: var(--mouseY, 50%);
+    left: var(--mouseX, 50%);
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.exp-card:hover .exp-card-glow {
+    opacity: 1;
+}
+
+.exp-card-content {
+    transform: translateZ(30px);
+}
+
+.exp-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.exp-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.4));
+    transform: translateZ(50px);
+}
+
+.exp-header h4 {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.exp-meta {
+    font-size: 0.9rem;
+    color: #00ffff;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+}
+
+.exp-card-content p {
+    color: #b0c4de;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    transform: translateZ(20px);
+}
+
+.exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    transform: translateZ(40px);
+}
+
+.exp-tags span {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-family: 'Fira Code', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.exp-tags span:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* ==============================================================
+   Scroll Carousel Buttons
+   ============================================================== */
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 15, 30, 0.7);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.scroll-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: #00ffff;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+    color: #00ffff;
+}
+
+#scroll-left {
+    left: -25px;
+}
+
+#scroll-right {
+    right: -25px;
+}
+
+@media (max-width: 1250px) {
+    #scroll-left {
+        left: 5px;
+    }
+    #scroll-right {
+        right: 5px;
+    }
+}
+    @media (max-width: 768px) {
+        .scroll-btn {
+            display: none; /* Rely on native swipe on mobile */
+        }
+    }
+    
+    /* Video Card Hover Effects */
+    .video-card:hover .video-thumbnail-container img,
+    .video-card:focus .video-thumbnail-container img {
+        transform: scale(1.1);
+    }
+    
+    .video-card:hover .play-btn-overlay,
+    .video-card:focus .play-btn-overlay {
+        background: rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .video-card:hover .play-btn-overlay i,
+    .video-card:focus .play-btn-overlay i {
+        transform: scale(1.2);
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    
+    .video-card .play-btn-overlay i {
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    
