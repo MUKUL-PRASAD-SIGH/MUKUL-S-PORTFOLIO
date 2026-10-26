@@ -1,4 +1,6 @@
 [build]
+  # Static site: no build step (there is no root package.json)
+  command = "echo 'static site, nothing to build'"
   publish = "."
 
 [dev]
